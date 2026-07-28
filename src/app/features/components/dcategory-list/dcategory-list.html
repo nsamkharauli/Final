@@ -1,0 +1,8 @@
+<p>dcategory-list works!</p>
+
+<h2>Categories</h2>
+<ul>
+  @for (item of categories(); track $index){
+    <li>{{ item.name }}</li>
+  }
+</ul>

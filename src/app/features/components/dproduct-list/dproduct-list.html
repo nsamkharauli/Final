@@ -1,0 +1,29 @@
+<p>dproduct-list works!</p>
+<h1>Products</h1>
+<div>
+  <label>
+    Take:
+    <input type="number" [(ngModel)]="take" name="take" />
+  </label>
+
+  <label>
+    Page:
+    <input type="number" [(ngModel)]="page" name="page" />
+  </label>
+
+  <button (click)="loadProducts()">Load</button>
+</div>
+<ul>
+  @for (item of products(); track $index) {
+    <li>
+      <img [src]="item.imageUrl" [alt]="item.name" width="80" />
+      <strong>{{ item.name }}</strong> — {{ item.brand }} {{ item.model }}
+      <p>Price: ${{ item.price }}</p>
+      <p>Stock: {{ item.stock }}</p>
+      <p>Rating: {{ item.rating }}</p>
+      <p>Category: {{ item.category.name }}</p>
+    </li>
+  }
+</ul>
+<p>hii
+</p>
