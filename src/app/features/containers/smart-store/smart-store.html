@@ -1,2 +1,12 @@
 <app-dcategory-list [categories]="categories()"></app-dcategory-list>
 <app-dproduct-list [products]="products()"></app-dproduct-list>
+
+<div>
+  <button (click)="prevPage()" [disabled]="page <=1"> 
+    Previous Page
+  </button>
+ <button (click)="nextPage()" [disabled]="page >= totalPages()">
+  Next Page
+</button>
+ 
+</div>

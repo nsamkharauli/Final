@@ -1,9 +1,9 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { inject, Service } from '@angular/core';
+import { inject, Injectable, Service } from '@angular/core';
 import { Observable } from 'rxjs';
 import { CategoryResponse, ProductResponse } from '../models/model';
 
-@Service()
+@Injectable({ providedIn: 'root' })
 export class Store {
   private http = inject(HttpClient)
   private BaseUrl='https://shopapi.stepacademy.ge/api'

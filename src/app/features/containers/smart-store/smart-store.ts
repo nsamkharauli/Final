@@ -16,17 +16,42 @@ export class SmartStore implements OnInit{
   categories=signal<Category[]>([]);
   products=signal<Product[]>([]);
 
+  take = 5;
+  page = 1;
+  totalPages= signal<number>(1)
+
 
 ngOnInit(): void {
   this.storeService.getCategories().subscribe(res=>{
     this.categories.set(res.data)
   });
 
+  this.loadProducts();
+}
+
+
+loadProducts(): void {
   this.storeService.getProducts(this.take, this.page).subscribe(res=>{
-    this.products.set(res.data.items)
+    this.products.set(res.data.items);
+    this.totalPages.set(res.data.totalPages)
   })
+}
   
+
+
+nextPage(): void {
+    if (this.page < this.totalPages()) {
+      this.page++;
+      this.loadProducts();
+    }
+  }
+
+  prevPage(): void {
+    if (this.page > 1) {
+      this.page--;
+      this.loadProducts();
+    }
+  }
 }
 
 
-}

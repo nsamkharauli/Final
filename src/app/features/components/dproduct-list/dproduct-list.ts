@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-dproduct-list',
-  imports: [FormsModule],
+  imports: [],
   templateUrl: './dproduct-list.html',
   styleUrl: './dproduct-list.scss',
 })

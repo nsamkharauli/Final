@@ -1,0 +1,37 @@
+<p>home works!</p>
+<h1>Welcome</h1>
+
+<!-- home.html, replacing just the .featured section -->
+<section class="featured">
+  <div class="section-heading">
+    <h2>Trending Now</h2>
+    <a routerLink="/shop">View all</a>
+  </div>
+
+  <div class="product-grid">
+    @for (product of products(); track product.id) {
+      <a [routerLink]="['/shop']" class="product-card">
+        <img [src]="product.imageUrl" [alt]="product.name" />
+
+        <div class="product-body">
+          <span class="product-category">{{ product.category.name }}</span>
+          <h3>{{ product.name }}</h3>
+
+          <div class="rating">
+            @for (i of stars(product.rating); track i) {
+              <span class="star" [class.filled]="i < product.rating">★</span>
+            }
+            <span class="rating-value">{{ product.rating.toFixed(1) }}</span>
+          </div>
+
+          <span class="product-price">USD {{ product.price }}</span>
+
+          <button type="button" class="add-to-cart" (click)="addToCart($event, product)">
+            Add to Cart
+          </button>
+        </div>
+      </a>
+    }
+  </div>
+</section>
+<p>1</p>

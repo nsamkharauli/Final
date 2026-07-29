@@ -1,5 +1,32 @@
-<ul>
+
+<a routerLink="/" class="logo">
+
+  <span>Name</span>
+</a>
+
+<nav>
+  <ul>
+    <li>
+      <a routerLink="/">Home</a>
+  </li>
   <li>
-    <a routerLink="/auth">Registration</a>
+    <a routerLink="/shop">Shop</a>
   </li>
 </ul>
+
+<div class="dropdown">
+      <button type="button">Categories</button>
+      <ul class="dropdown-menu">
+        @for (category of categories(); track category.id) {
+          <li>
+            <a [routerLink]="['/shop']" [queryParams]="{ category: category.id }">
+              {{ category.name }}
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+
+</nav>
+
+<a routerLink="/auth" class="signIn">Sign In</a>
